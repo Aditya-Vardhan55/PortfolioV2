@@ -221,3 +221,21 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ---------------------------------------------------------------
+# Node / Vite (this project)
+# ---------------------------------------------------------------
+node_modules/
+.vite/
+.env
+.env.local
+.env.*.local
+.DS_Store
+Thumbs.db
+
+# Local app metadata
+.cloud-attachments/
+.freebuff/
+
+# Old RENANDO build output kept on disk only
+Asset/
