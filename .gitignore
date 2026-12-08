@@ -239,3 +239,6 @@ Thumbs.db
 
 # Old RENANDO build output kept on disk only
 Asset/
+
+# capture-only images used in review docs
+docs/screens/

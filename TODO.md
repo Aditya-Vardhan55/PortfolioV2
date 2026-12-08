@@ -3,7 +3,9 @@
 Everything below is content I could not get from the build spec. The layout is complete and every slot is wired — filling these in is a data/link edit, not a rebuild.
 
 ## Assets
-- [x] Portrait — background-removed cut-out at `public/assets/img/portrait.webp` (856×1680, transparent). Fades into the page background by design. A higher-resolution or better-lit original can replace the file without any code change.
+- [x] Portrait — the real photo in the framed card at `public/assets/img/portrait.webp` (740×991, trimmed from the top to fill the frame).
+- [ ] Higher-resolution original: the copy in the repo came through chat as a compressed 960×1280. Dropping the camera original in at `public/assets/img/portrait.webp` makes it sharper; nothing else needs changing.
+- Kept on purpose: `public/assets/img/portrait-original.webp` (the untrimmed 960×1280 frame) and `public/assets/img/portrait-cutout.webp` (856×1680, transparent background cut-out) — both unused, ready if either look is wanted later.
 - [ ] Resume PDF → `public/assets/cv/Aditya_Vardhan_Resume.pdf`. The "Download CV" button already points there; it 404s until the file exists.
 - [ ] Project thumbnails (5 images, min 960×600px) → drop in `public/assets/img/projects/`, set each project's `image` field. Cards render text-only until then.
 - [ ] Brand logos, if a brand strip is wanted.
