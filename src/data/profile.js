@@ -1,156 +1,209 @@
 export const profile = {
   name: 'Aditya Vardhan',
+  firstName: 'ADITYA',
+  lastName: 'VARDHAN',
   initials: 'AV',
-  tagline: 'AI/ML Engineer',
-  subtitle: 'LLMOps & MLOps · Production GenAI Systems',
-  location: 'Jamshedpur, Jharkhand, India',
+  role: 'AI/ML Engineer',
   email: 'vardhanaditya04.contact@gmail.com',
   phone: '+91-9334559166',
+  location: 'Jamshedpur, Jharkhand, India',
   linkedin: 'https://linkedin.com/in/aditya-vardhan07',
   github: 'https://github.com/Aditya-Vardhan55',
   resume: '/assets/cv/Aditya_Vardhan_Resume.pdf',
   portrait: '/assets/img/portrait.webp',
-  availability: 'Available for freelance projects',
-  engagements:
-    'I take on freelance AI/ML work: RAG assistants, evaluation harnesses, model-backed dashboards and the deployment plumbing underneath them.',
-  lede: 'I build the unglamorous half of AI: retrieval pipelines that stay accurate, evaluation loops that catch regressions, and inference paths that answer in under a second. Models are the easy part — shipping them is the work.',
-  aboutHeadline: 'I take GenAI from a notebook to something people can rely on.',
-  aboutBody: [
-    'Most of my work sits at the seam between machine learning and engineering. I care about what happens after the demo: latency budgets, context windows that overflow, prompts that quietly drift, and the logs that tell you why an answer was wrong.',
-    'That means LLMOps and MLOps done properly — versioned prompts, evaluation harnesses, retrieval quality checks, containerised services, and dashboards that show whether the system is actually getting better. I have shipped that stack inside production support flows and internal admin tooling.',
-  ],
-  focus: 'LLMOps · RAG · Evaluation · Inference',
-  currently: 'Building evaluation tooling for production RAG systems',
+  availability: 'Open for freelance AI work',
   responseTime: 'Reply within one business day',
 };
 
 export const education = {
   degree: 'B.Tech, Artificial Intelligence & Machine Learning',
+  short: 'B.Tech AI & ML',
   school: 'Asansol Engineering College',
   period: 'Oct 2022 — Jun 2026',
-  note: 'Coursework across deep learning, NLP, distributed systems and data engineering.',
+  graduating: 'graduating 2026',
 };
 
-export const stats = [
-  { value: '50%', label: 'Latency reduction', note: 'inference path, production chatbot' },
-  { value: '85%', label: 'Accuracy boost', note: 'retrieval + evaluation loop' },
-  { value: '100%', label: 'FAQ automation', note: 'CollegeTips support flow' },
-  { value: '02', label: 'Internships', note: 'production ML and full-stack' },
+/* Sample interview questions for the OnePointPrep sticky. Not real interview data. */
+export const questions = [
+  'How would you find out why a RAG system gave a wrong answer?',
+  'When would you choose XGBoost over ARIMA?',
+  'What belongs in a JWT, and what should stay out?',
+  'How would you cut the latency of an LLM endpoint?',
 ];
 
-export const experience = [
-  {
-    period: 'Jan 2026 — Jul 2026',
-    role: 'AI/ML Engineer — HCA Admin Dashboard',
-    org: 'HCA',
-    text: 'Shipped the analytics and operations dashboard used by the internal team: model-backed insights served through a FastAPI layer, role-aware views, and containerised deployments with a repeatable release path.',
-    tags: ['React', 'FastAPI', 'PostgreSQL', 'Docker'],
-  },
-  {
-    period: 'Apr 2025 — May 2025',
-    role: 'Chatbot Engineer — CollegeTips',
-    org: 'CollegeTips',
-    text: 'Built a retrieval-augmented support assistant covering the full FAQ surface, cutting the manual reply load to zero. Added a prompt/eval loop so answers could be graded before they reached users.',
-    tags: ['RAG', 'LangChain', 'Vector search', 'Redis'],
-  },
-  {
-    period: 'Apr 2025',
-    role: 'Hackathon Finalist — PHOENIX’25',
-    org: 'PHOENIX’25',
-    text: 'Finalist with OnePointPrep, a study companion that turns scattered notes into structured revision material. Owned the retrieval and summarisation pipeline under a 36-hour build constraint.',
-    tags: ['FastAPI', 'LLMs', 'React'],
-  },
-  {
-    period: '2025',
-    role: 'Independent Project — J.A.R.V.I.S',
-    org: 'Self-directed',
-    text: 'A voice-first assistant end to end: speech capture, intent routing, tool calls and spoken replies. The project became my sandbox for LLMOps patterns — tracing, golden-set evals and latency budgets.',
-    tags: ['Whisper', 'LangGraph', 'FastAPI', 'TTS'],
-  },
+/* Sample chat shown in the CollegeTips frame. Illustrative, not a real transcript. */
+export const chatScript = [
+  { from: 'user', text: 'How do I apply?' },
+  { from: 'bot', text: 'Here are the steps from the admissions FAQ.' },
+  { from: 'user', text: 'What documents do I need?' },
+  { from: 'bot', text: 'The FAQ lists them. I can share the list.' },
 ];
 
-export const projects = [
-  {
-    index: '01',
-    title: 'J.A.R.V.I.S',
-    category: 'LLMOps',
-    year: '2025',
-    blurb:
-      'A voice-driven assistant that runs the full loop: speech in, intent routing, tool execution, speech out. Built around an evaluation harness so every routing change is measured rather than guessed.',
-    metric: 'Sub-second turn latency on local inference',
-    tags: ['LangGraph', 'Whisper', 'FastAPI', 'TTS'],
-    image: null,
-    link: null,
-  },
-  {
-    index: '02',
-    title: 'Flight Fare Prediction',
-    category: 'Machine Learning',
-    year: '2025',
-    blurb:
-      'An end-to-end regression pipeline over airline itinerary data — feature engineering on route and timing, model comparison, and a served prediction endpoint with an interactive front end.',
-    metric: '85% improvement over the baseline model',
-    tags: ['Python', 'scikit-learn', 'Pandas', 'Streamlit'],
-    image: null,
-    link: null,
-  },
-  {
-    index: '03',
-    title: 'OnePointPrep',
-    category: 'Hackathon',
-    year: '2025',
-    blurb:
-      'PHOENIX’25 finalist. Turns unstructured study notes into concise revision cards and generated practice questions, with retrieval grounded in the uploaded material so answers stay on-topic.',
-    metric: 'Finalist, 36-hour build',
-    tags: ['FastAPI', 'LLMs', 'React', 'RAG'],
-    image: null,
-    link: null,
-  },
-  {
-    index: '04',
-    title: 'HCA Admin Dashboard',
-    category: 'Production',
-    year: '2026',
-    blurb:
-      'Production dashboard for internal operations: model-backed reporting, role-based access, and a deployment flow that survives a release on a Friday. Currently the primary surface for the team.',
-    metric: 'Live in production',
-    tags: ['React', 'FastAPI', 'PostgreSQL', 'Docker'],
-    image: null,
-    link: null,
-  },
-  {
-    index: '05',
-    title: 'CollegeTips Chatbot',
-    category: 'Production',
-    year: '2025',
-    blurb:
-      'Retrieval-augmented support assistant that answers the full FAQ set from indexed documentation. Prompt and retrieval changes are graded against a fixed question set before shipping.',
-    metric: '100% of FAQ volume automated',
-    tags: ['RAG', 'LangChain', 'Vector DB', 'Redis'],
-    image: null,
-    link: null,
-  },
-];
+export const canvas = {
+  world: { width: 2400, height: 1500 },
 
-export const skills = [
-  {
-    title: 'LLMOps & MLOps',
-    items: ['RAG pipelines', 'Prompt versioning', 'Evals & guardrails', 'Experiment tracking', 'Model registry', 'ML CI/CD'],
+  hero: {
+    tour: 'Hello',
+    left: 100,
+    top: 170,
+    width: 880,
+    line: 'AI/ML engineer in Jharkhand, India. I build chatbots, forecasting dashboards and LLM backends for small teams.',
+    tags: ['Python', 'FastAPI', 'LLMs', 'ML'],
   },
-  {
-    title: 'AI & Machine Learning',
-    items: ['Python', 'PyTorch', 'TensorFlow', 'scikit-learn', 'Transformers', 'NLP', 'Fine-tuning'],
+
+  who: {
+    tour: 'Who',
+    left: 90,
+    top: 1120,
+    width: 530,
+    tab: 'FRAME 06 · WHO',
+    lines: [
+      'Jamshedpur, Jharkhand',
+      'B.Tech AI & ML · Asansol Engineering College · graduating 2026',
+      'Open to freelance AI work',
+    ],
   },
-  {
-    title: 'Frameworks',
-    items: ['LangChain', 'LangGraph', 'FastAPI', 'Flask', 'Streamlit', 'React', 'REST APIs'],
+
+  frames: [
+    {
+      id: 'jarvis',
+      tour: 'J.A.R.V.I.S',
+      tab: 'FRAME 01 · ASSISTANT',
+      accent: 'lemon',
+      left: 1070,
+      top: 150,
+      width: 560,
+      visual: 'jarvis',
+      title: 'J.A.R.V.I.S',
+      text: 'One model reads each request, then hands it to the module built for it.',
+      tags: ['Cohere', 'Groq', 'ChromaDB'],
+      placeholder: 'Add: demo recording and repo link',
+      linkLabel: 'View demo',
+      link: null,
+      image: null,
+      draggable: true,
+    },
+    {
+      id: 'hca',
+      tour: 'HCA Dashboard',
+      tab: 'FRAME 02 · INTERNSHIP',
+      accent: 'mint',
+      left: 1720,
+      top: 150,
+      width: 520,
+      visual: 'forecast',
+      title: 'Demand forecasting dashboard',
+      text: 'Built at Hari Chand Anand & Co. Forecasts, inventory and role-based access.',
+      tags: ['ARIMA', 'XGBoost', 'JWT'],
+      placeholder: 'Chart shows sample data only. Add: screenshot',
+      linkLabel: 'View dashboard',
+      link: null,
+      image: null,
+      draggable: true,
+    },
+    {
+      id: 'onepointprep',
+      tour: 'OnePointPrep',
+      tab: 'FRAME 03 · HACKATHON',
+      accent: 'pink',
+      left: 120,
+      top: 700,
+      width: 440,
+      visual: 'question',
+      title: 'OnePointPrep',
+      text: 'An LLM interview simulator. Finalist at Hacktonix, PHOENIX’25.',
+      placeholder: 'Add: demo link',
+      linkLabel: 'View demo',
+      link: null,
+      image: null,
+      draggable: true,
+    },
+    {
+      id: 'collegetips',
+      tour: 'CollegeTips chatbot',
+      tab: 'FRAME 04 · INTERNSHIP',
+      accent: 'lilac',
+      left: 660,
+      top: 700,
+      width: 420,
+      visual: 'chat',
+      title: 'CollegeTips chatbot',
+      text: 'An AI chatbot built during an internship at CollegeTips.in. Sample chat shown.',
+      placeholder: 'Add: what it did, and a result',
+      linkLabel: 'View project',
+      link: null,
+      image: null,
+      draggable: true,
+    },
+    {
+      id: 'also-built',
+      tour: 'Also built',
+      tab: 'FRAME 05 · ALSO BUILT',
+      accent: 'tomato',
+      left: 1170,
+      top: 740,
+      width: 400,
+      visual: 'stack',
+      stack: [
+        {
+          title: 'Flight Fare Prediction',
+          note: 'A pipeline from data preparation to a fare prediction model.',
+          accent: 'lilac',
+          rotate: 1.2,
+        },
+        {
+          title: 'Spotify Recommender',
+          note: 'A recommendation engine for songs.',
+          accent: 'mint',
+          rotate: -1,
+        },
+      ],
+      draggable: true,
+    },
+  ],
+
+  build: {
+    tour: 'What I build',
+    left: 1690,
+    top: 700,
+    width: 600,
+    stickies: [
+      {
+        title: 'Chatbots on your docs',
+        note: 'Answers drawn from your own FAQs and files.',
+        accent: 'lemon',
+        rotate: -2,
+      },
+      {
+        title: 'Forecasting dashboards',
+        note: 'See likely demand before you order stock.',
+        accent: 'pink',
+        rotate: 1.5,
+        offset: 18,
+      },
+      {
+        title: 'Assistants and LLM backends',
+        note: 'Routing, tools and memory behind one API.',
+        accent: 'mint',
+        rotate: -1,
+      },
+    ],
   },
-  {
-    title: 'Cloud & DevOps',
-    items: ['AWS', 'GCP', 'Docker', 'GitHub Actions', 'Linux', 'Nginx'],
+
+  cta: {
+    tour: 'Contact',
+    left: 640,
+    top: 1150,
+    width: 1010,
+    headline: 'Got a problem?',
+    emphasis: 'Tell me.',
+    line: 'Include the deadline. I reply within one business day.',
   },
-  {
-    title: 'Tools',
-    items: ['Git', 'Jupyter', 'MLflow', 'Weights & Biases', 'Postman', 'Figma'],
-  },
-];
+
+  notes: [
+    { id: 'drag', text: 'drag the canvas. move the notes.', left: 120, top: 70, rotate: -3, accent: 'tomato' },
+    { id: 'routes', text: 'routes every request', left: 1650, top: 560, rotate: 2, accent: 'cobalt', arrow: true },
+    { id: 'finalist', text: 'hackathon finalist', left: 150, top: 1070, rotate: -2, accent: 'tomato' },
+    { id: 'deck', text: 'no pitch deck needed', left: 1700, top: 1210, rotate: 3, accent: 'cobalt' },
+  ],
+};

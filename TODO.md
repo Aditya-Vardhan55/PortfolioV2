@@ -1,27 +1,41 @@
 # TODO
 
-Everything below is content I could not get from the build spec. The layout is complete and every slot is wired — filling these in is a data/link edit, not a rebuild.
+Everything below is content I could not get from the build spec. The layout is complete and
+every slot is wired — filling these in is a data edit, not a rebuild.
+
+## Frames (`src/data/profile.js` → `canvas.frames`)
+
+Each frame shows a dashed "Add: …" placeholder until it gets a `link` or an `image`.
+
+- [ ] J.A.R.V.I.S — demo recording and repo link (`link`, or `image` for a screenshot).
+- [ ] HCA demand-forecasting dashboard — screenshot (`image`). The chart is sample data and
+      says so; the real dashboard screenshot should replace or sit next to it.
+- [ ] OnePointPrep — demo link.
+- [ ] CollegeTips chatbot — a link, and one concrete result worth naming.
+- [ ] Flight Fare Prediction / Spotify Recommender — repo links (they are stickies inside
+      "Also built"; add fields there if links are wanted).
 
 ## Assets
-- [x] Portrait — the real photo in the framed card at `public/assets/img/portrait.webp` (740×991, trimmed from the top to fill the frame).
-- [ ] Higher-resolution original: the copy in the repo came through chat as a compressed 960×1280. Dropping the camera original in at `public/assets/img/portrait.webp` makes it sharper; nothing else needs changing.
-- Kept on purpose: `public/assets/img/portrait-original.webp` (the untrimmed 960×1280 frame) and `public/assets/img/portrait-cutout.webp` (856×1680, transparent background cut-out) — both unused, ready if either look is wanted later.
-- [ ] Resume PDF → `public/assets/cv/Aditya_Vardhan_Resume.pdf`. The "Download CV" button already points there; it 404s until the file exists.
-- [ ] Project thumbnails (5 images, min 960×600px) → drop in `public/assets/img/projects/`, set each project's `image` field. Cards render text-only until then.
-- [ ] Brand logos, if a brand strip is wanted.
+- [x] Portrait — the framed photo in `public/assets/img/portrait.webp` (740×991, cropped from
+      the original to fill the "Who" frame).
+- [ ] Higher-resolution original: the copy in the repo came through chat as a compressed
+      960×1280. Dropping the camera original in at `public/assets/img/portrait-original.webp`
+      (then re-cropping to 740×991) makes it sharper.
+- Kept on purpose: `public/assets/img/portrait-cutout.webp` (856×1680, transparent cut-out) —
+      unused, ready if that look is wanted later.
+- [ ] Project thumbnails, min 960×600px → `public/assets/img/projects/`, then set each frame's
+      `image` field.
 
 ## Content to confirm
-- [ ] Email: resume says `vardhanaditya04.contact@gmail.com`, LinkedIn says `vardhanaditya04.aec@gmail.com`. Currently using the resume address.
-- [ ] Phone `+91-9334559166`.
+- [ ] Email: resume says `vardhanaditya04.contact@gmail.com`, LinkedIn says
+      `vardhanaditya04.aec@gmail.com`. Currently using the resume address.
+- [ ] Phone `+91-9334559166` (not shown on the canvas — add it to the contact block if wanted).
 - [ ] Experience dates and titles (HCA Jan–Jul 2026, CollegeTips Apr–May 2025, PHOENIX'25 Apr 2025).
-- [ ] Skill items and project descriptions were drafted from the spec — review the wording so it matches what you actually did.
-- [ ] Project links (live demo / GitHub repo) → set `link` on each project; cards show "Link TBA" otherwise.
+- [ ] Frame copy and tags were drafted from the spec — review the wording so it matches what
+      you actually did (Cohere/Groq/ChromaDB for J.A.R.V.I.S; ARIMA/XGBoost/JWT for HCA).
 - [ ] Certificate image, issuing org, date and credential ID.
 
 ## Deferred (nice-to-have)
-- [ ] GSAP ScrollTrigger horizontal project gallery.
-- [ ] Lenis smooth scroll.
-- [ ] Custom 3D model in place of the wireframe sphere.
-- [ ] Testimonials, blog section.
-- [ ] Code splitting for the R3F bundle.
+- [ ] CV link — the canvas design has no "Download CV" button. Add one to the contact block
+      once `public/assets/cv/Aditya_Vardhan_Resume.pdf` exists.
 - [ ] Deploy.

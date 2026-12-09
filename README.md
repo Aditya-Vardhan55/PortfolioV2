@@ -1,11 +1,12 @@
 # Aditya Vardhan — Portfolio
 
-A one-page portfolio for AI/ML engineering and freelance work. Dark editorial layout, a
-wireframe 3D hero, and every piece of content in a single data file so copy changes never
-require touching components.
+A pannable canvas portfolio for AI/ML freelance work. Frames, sticky notes and handwritten
+notes sit on a 2400×1500 world you can drag around, zoom, or fly through with a guided tour.
+The same items stack into a plain List view for phones and keyboards.
 
-**Stack:** Vite 8 · React 19 · Tailwind CSS v4 (CSS-first config) · React Three Fiber 9 +
-drei 10 · Framer Motion · lucide-react · oxlint.
+**Stack:** Vite 8 · React 19 · oxlint. Fonts are Bricolage Grotesque (variable `wght`/`wdth`),
+Caveat and DM Mono, loaded from Google Fonts in `index.html`. No runtime dependencies beyond
+React — no 3D, no animation library.
 
 ---
 
@@ -14,7 +15,7 @@ drei 10 · Framer Motion · lucide-react · oxlint.
 - **Node.js 20.19+ or 22.12+** (`node -v`) — required by Vite 8.
 - **npm 10+** (ships with Node).
 
-No other global tooling. No environment variables, no API keys, no backend.
+No environment variables, no API keys, no backend.
 
 ---
 
@@ -36,9 +37,8 @@ http://localhost:5173/
 Use `localhost`, **not** `127.0.0.1` — on this machine Vite binds to the IPv6 loopback, so
 `127.0.0.1:5173` will refuse the connection.
 
-Hot reload is on: save any file in `src/` and the page updates instantly.
-
-Stop the server with `Ctrl + C` in that terminal.
+Hot reload is on: save any file in `src/` and the page updates instantly. Stop the server
+with `Ctrl + C` in that terminal.
 
 ---
 
@@ -58,93 +58,94 @@ npm run build
 npm run preview
 ```
 
-`build` exits 0 with one expected warning: the Three.js chunk is over 500 kB. That is the
-3D scene, not a bug — code splitting it is parked in `TODO.md`.
+---
+
+## Canvas controls
+
+| Action | How |
+| --- | --- |
+| Pan | Drag the dotted background, scroll, or use the arrow keys with the stage focused |
+| Zoom | `Ctrl` + wheel (0.3×–1.4×, around the cursor), or the −/+ buttons |
+| Fit | Show the whole world |
+| Tour | Flies frame to frame every ~4.3s; any interaction pauses it |
+| Move a frame or sticky | Drag it — it comes to the front |
+| Hire me | Flies to the contact block |
+| List view | Stacks everything in one column; the default under 800px wide |
+| Motion | Toggles animation, persisted in `localStorage` under `aditya-motion` |
+
+Everything also respects `prefers-reduced-motion: reduce`: the camera jumps instead of
+tweening, the diagram and chat freeze, and the name stops drifting.
 
 ---
 
 ## Project structure
 
 ```
-index.html                  Fonts, meta/OG tags, theme colour, no-JS fallback
-src/main.jsx                React entry point
-src/App.jsx                 Every section + nav, motion toggle, scroll progress
-src/styles.css              Design tokens, all layout and section styles, breakpoints
-src/components/HeroScene.jsx  R3F hero: distorted icosahedron, particles, stars
-src/data/profile.js         ← ALL CONTENT: profile, stats, experience, projects, skills
-public/assets/img/          Portrait
-public/assets/cv/           Resume PDF (see TODO.md)
-public/assets/img/projects/ Project thumbnails (see TODO.md)
-TODO.md                     Placeholders and content that still needs real data
+index.html                     Fonts, meta/OG tags, no-JS fallback
+src/main.jsx                   React entry point
+src/App.jsx                    Renders the canvas
+src/styles.css                 Design tokens, canvas/frame/list layout, breakpoints
+src/components/Canvas.jsx      Camera, pointer handling, tour, list/motion state
+src/components/Frame.jsx       Frame shell: tab, visual, copy, tags, link slot
+src/components/                Sticky, Note, KineticName, JarvisDiagram, ForecastChart,
+                               QuestionSticky, ChatLoop, Minimap, Toolbar, Who, ContactBlock
+src/data/profile.js            ← ALL CONTENT: profile, frames, stickies, notes, questions, chat
+public/assets/img/             Portrait
+public/assets/cv/              Resume PDF (see TODO.md)
+TODO.md                        Placeholders and content that still needs real data
 ```
-
-Sections, in order: Hero → About → Experience → Projects → Skills → Contact → Footer.
 
 ---
 
 ## Editing content
 
-Almost everything a visitor reads lives in **`src/data/profile.js`**. No JSX editing needed.
+Everything a visitor reads lives in **`src/data/profile.js`**; no JSX editing needed.
 
 | Want to change | Edit |
 | --- | --- |
-| Name, tagline, availability line, contact links | `profile` |
-| Hero paragraph, about headline and body | `profile.lede`, `profile.aboutHeadline`, `profile.aboutBody` |
-| The four headline numbers | `stats` |
-| Jobs, internships, hackathons | `experience` |
-| Project cards (`link` and `image` may be `null`) | `projects` |
-| Skill groups and their items | `skills` |
+| Name, availability line, email, links | `profile` |
+| Hero sentence and tags | `canvas.hero` |
+| Frame position, tab, copy, tags | `canvas.frames` (each item's `left`, `top`, `width`) |
+| The "Who" frame (portrait + three lines) | `canvas.who` |
+| "What I build" stickies | `canvas.build` |
+| Contact block copy | `canvas.cta` |
+| Handwritten notes | `canvas.notes` |
+| Sample interview questions / chat | `questions`, `chatScript` |
 | Degree, college, dates | `education` |
 
-Section headings, subtitles and the contact copy are in `src/App.jsx` (search for
-`SectionHead`).
-
-Point a project at a real URL by setting `link: 'https://…'`; leave `image: null` for a
-text-only card, or drop a file into `public/assets/img/projects/` and set
-`image: '/assets/img/projects/whatever.png'`.
+Every frame has a dashed "Add: …" placeholder. Set `link: 'https://…'` to show a real link
+button instead, or `image: '/assets/img/projects/whatever.png'` to show a screenshot.
 
 ---
 
 ## Design tokens
 
-Colours, fonts, spacing and breakpoints are defined once at the top of `src/styles.css`
-(Tailwind v4 reads config from CSS, so there is no `tailwind.config.js`):
+Defined once at the top of `src/styles.css`:
 
-- `--bg #0a0a0b`, `--surface`, `--line`, `--accent #b8f02a`
-- Bebas Neue (display), DM Sans (body), JetBrains Mono (labels)
-- Breakpoints at 1080 / 940 / 620 px
-- A full `prefers-reduced-motion` fallback; the on-page **Motion on/off** toggle persists in
-  `localStorage` under `aditya-motion`
+- `--cv #f3f3f8`, `--ink #111114`, `--cobalt #2b3cff`, `--tomato #ff4d36`, `--lemon #ffe14d`,
+  `--mint #3de0b0`, `--lilac #b9a6ff`, `--pink #ff8fc8`
+- Bricolage Grotesque (display), Caveat (hand-written notes), DM Mono (labels)
+- List view switches at 800px; the top-bar pill hides under 560px
 
 ---
 
 ## Troubleshooting
 
 **`127.0.0.1:5173` refuses to connect.** Use `http://localhost:5173/` (Vite binds IPv6).
-If another process already holds the port, Vite prints the next free one — use that URL.
-
-**The 3D hero looks empty or blank.** The canvas only starts rendering while the tab is
-visible and has a size. If the tab was opened in the background, click back into it or
-resize the window once. With reduced motion on, the scene renders static by design.
+If another process holds the port, Vite prints the next free one — use that URL.
 
 **Fonts look like a fallback.** The Google Fonts request needs a network connection; offline
-it falls back to system sans and mono.
+it falls back to system sans and mono, and the kinetic name stops changing weight.
+
+**The tour does nothing in a background tab.** Browsers pause `requestAnimationFrame` and
+timers in hidden tabs; click back into the tab.
 
 **Lint warns about files in `node_modules`.** Confirm `.oxlintrc.json` is present at the
 project root — it excludes `node_modules/**` and `dist/**`.
-
-**Resume button downloads a 404.** `public/assets/cv/Aditya_Vardhan_Resume.pdf` has not
-been added yet; the button is already wired to that path.
-
----
-
-## Known placeholders
-
-See `TODO.md` for the full list: portrait, resume PDF, project thumbnails, project links,
-and the certificate. Each is a data edit, not a code change.
 
 ---
 
 ## Not included on purpose
 
-No analytics, no backend, no contact-form service, no tests. Contact is a plain `mailto:`.
+No analytics, no backend, no contact form, no router, no tests. Contact is a copyable email
+address (with a clipboard fallback that selects the text).
